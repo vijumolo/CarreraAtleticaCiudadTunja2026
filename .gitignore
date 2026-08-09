@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.gemini/
+scratch/
+parse_all_diplomas.py
+parse_and_match.py
+inspect_pdfs.py
+parse_details.py
+validate_split_pdfs.py
+map_genders.py
+analyze_gender.py
+download_pdfjs.py
+test_*.py

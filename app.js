@@ -279,6 +279,15 @@ function filterAndRenderRunners() {
     const hombres = filteredRunners.filter(r => r.genero === 'Hombres');
     const damas = filteredRunners.filter(r => r.genero === 'Damas');
 
+    // Sort runners by category/gender rank if a specific category is selected, otherwise by global puesto
+    if (appData.currentCategory !== 'ALL') {
+        hombres.sort((a, b) => (a.posicion_genero || 999) - (b.posicion_genero || 999));
+        damas.sort((a, b) => (a.posicion_genero || 999) - (b.posicion_genero || 999));
+    } else {
+        hombres.sort((a, b) => a.puesto - b.puesto);
+        damas.sort((a, b) => a.puesto - b.puesto);
+    }
+
     // Render groups with section headers if "ALL" is selected
     if (appData.currentGender === 'ALL') {
         if (hombres.length > 0) {
